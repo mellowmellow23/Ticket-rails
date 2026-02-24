@@ -9,3 +9,16 @@ contracts/.env
 node_modules/
 .DS_Store
 
+
+# Secrets
+.env
+.env.*
+contracts/.env
+
+# Foundry
+contracts/broadcast/
+contracts/cache/
+
+# Node
+**/node_modules/
+**/.next/
