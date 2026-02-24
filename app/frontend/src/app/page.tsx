@@ -122,7 +122,8 @@ export default function Home() {
         {isConnected && (
           <div className="text-sm space-y-2">
             <div>
-              <span className="font-medium">Address:</span> {address}
+              <span className="font-medium">Address:</span>{" "}
+              {address ? `${address.slice(0, 6)}...${address.slice(-4)}` : ""}
             </div>
             <div>
               <span className="font-medium">Chain ID:</span> {chainId}{" "}
@@ -134,8 +135,15 @@ export default function Home() {
         {/* Contract section */}
         {isConnected && onCeloSepolia && (
           <div className="text-sm space-y-2 border-t pt-4">
-            <div className="font-medium">Contract</div>
-            <div className="break-all">{EVENT_TICKET_ADDRESS}</div>
+            <div className="font-medium">Ticket Contract</div>
+            <a
+              className="break-all underline"
+              href={`https://celo-sepolia.blockscout.com/address/${EVENT_TICKET_ADDRESS}`}
+              target="_blank"
+              rel="noreferrer"
+>
+             {EVENT_TICKET_ADDRESS}
+             </a>
 
             <div>Total minted: {totalMinted?.toString() ?? "…"}</div>
             <div>Max supply: {maxSupply?.toString() ?? "…"}</div>
@@ -151,7 +159,7 @@ export default function Home() {
                 onClick={mintTicket}
                 disabled={minting}
               >
-                {minting ? "Minting..." : "Mint Ticket (server mints)"}
+                {minting ? "Minting..." : "Mint Ticket"}
               </button>
 
               
