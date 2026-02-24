@@ -92,7 +92,7 @@ export default function Home() {
   return (
     <main className="min-h-screen flex items-center justify-center p-6">
       <div className="w-full max-w-lg rounded-2xl border p-6 space-y-4">
-        <h1 className="text-2xl font-semibold">Ticket Rails MVP</h1>
+        <h1 className="text-2xl font-semibold">Web3 Event Ticketing System</h1>
 
         {/* Wallet Controls */}
         {!isConnected ? (
@@ -154,10 +154,7 @@ export default function Home() {
                 {minting ? "Minting..." : "Mint Ticket (server mints)"}
               </button>
 
-              <div className="text-xs text-gray-500">
-                Note: this button calls <code>/api/mint</code>. It will only work
-                after you create the backend route and set server env vars.
-              </div>
+              
 
               {mintError && (
                 <div className="text-sm text-red-600 break-words">
