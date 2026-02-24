@@ -64,10 +64,13 @@ export default function Home() {
 
     try {
       const res = await fetch("/api/mint", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ to: address }),
-      });
+       method: "POST",
+       headers: {
+        "content-type": "application/json",
+        "x-api-key": process.env.NEXT_PUBLIC_MINT_API_KEY ?? "",
+     },
+      body: JSON.stringify({ to: address }),
+    });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Mint failed");
